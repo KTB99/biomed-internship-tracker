@@ -1,22 +1,22 @@
 {
-  "last_run": "2026-12-08",
+  "last_run": "2026-12-10",
   "season": "summer-2027",
   "companies": {
     "Abbott": {
       "ok": true,
-      "fetched": 908,
-      "accepted": 4,
+      "fetched": 882,
+      "accepted": 2,
       "error": null,
-      "last_good_fetched": 908,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 882,
+      "last_good_date": "2026-12-10"
     },
     "AbbVie": {
       "ok": true,
-      "fetched": 60,
-      "accepted": 12,
+      "fetched": 65,
+      "accepted": 14,
       "error": null,
-      "last_good_fetched": 60,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 65,
+      "last_good_date": "2026-12-10"
     },
     "Alcon": {
       "ok": true,
@@ -28,59 +28,59 @@
     },
     "Align": {
       "ok": true,
-      "fetched": 219,
+      "fetched": 216,
       "accepted": 0,
       "error": null,
-      "last_good_fetched": 219,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 216,
+      "last_good_date": "2026-12-10"
     },
     "Amgen": {
       "ok": true,
-      "fetched": 66,
+      "fetched": 69,
       "accepted": 33,
       "error": null,
-      "last_good_fetched": 66,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 69,
+      "last_good_date": "2026-12-10"
     },
     "Arthrex": {
       "ok": true,
-      "fetched": 175,
+      "fetched": 180,
       "accepted": 0,
       "error": null,
-      "last_good_fetched": 175,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 180,
+      "last_good_date": "2026-12-10"
     },
     "AstraZeneca": {
       "ok": true,
-      "fetched": 60,
-      "accepted": 11,
+      "fetched": 63,
+      "accepted": 10,
       "error": null,
-      "last_good_fetched": 60,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 63,
+      "last_good_date": "2026-12-10"
     },
     "AtriCure": {
       "ok": true,
-      "fetched": 47,
+      "fetched": 49,
       "accepted": 1,
       "error": null,
-      "last_good_fetched": 47,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 49,
+      "last_good_date": "2026-12-10"
     },
     "Axogen": {
       "ok": true,
-      "fetched": 63,
+      "fetched": 61,
       "accepted": 1,
       "error": null,
-      "last_good_fetched": 63,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 61,
+      "last_good_date": "2026-12-10"
     },
     "Baxter": {
       "ok": true,
-      "fetched": 27,
-      "accepted": 1,
+      "fetched": 30,
+      "accepted": 8,
       "error": null,
-      "last_good_fetched": 27,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 30,
+      "last_good_date": "2026-12-10"
     },
     "Bayer": {
       "ok": true,
@@ -88,15 +88,15 @@
       "accepted": 0,
       "error": null,
       "last_good_fetched": 20,
-      "last_good_date": "2026-12-08"
+      "last_good_date": "2026-12-10"
     },
     "BD": {
       "ok": true,
-      "fetched": 54,
+      "fetched": 51,
       "accepted": 3,
       "error": null,
-      "last_good_fetched": 54,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 51,
+      "last_good_date": "2026-12-10"
     },
     "Biotronik": {
       "ok": true,
@@ -112,47 +112,47 @@
       "accepted": 11,
       "error": null,
       "last_good_fetched": 485,
-      "last_good_date": "2026-12-08"
+      "last_good_date": "2026-12-10"
     },
     "Boston Scientific": {
       "ok": true,
-      "fetched": 24,
-      "accepted": 5,
+      "fetched": 26,
+      "accepted": 3,
       "error": null,
-      "last_good_fetched": 24,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 26,
+      "last_good_date": "2026-12-10"
     },
     "Bristol Myers Squibb": {
       "ok": true,
       "fetched": 54,
-      "accepted": 22,
+      "accepted": 23,
       "error": null,
       "last_good_fetched": 54,
-      "last_good_date": "2026-12-08"
+      "last_good_date": "2026-12-10"
     },
     "CONMED": {
       "ok": true,
-      "fetched": 14,
+      "fetched": 12,
       "accepted": 0,
       "error": null,
-      "last_good_fetched": 14,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 12,
+      "last_good_date": "2026-12-10"
     },
     "CooperCompanies": {
       "ok": true,
-      "fetched": 123,
+      "fetched": 126,
       "accepted": 0,
       "error": null,
-      "last_good_fetched": 123,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 126,
+      "last_good_date": "2026-12-10"
     },
     "Dexcom": {
       "ok": true,
-      "fetched": 3,
+      "fetched": 4,
       "accepted": 0,
       "error": null,
-      "last_good_fetched": 3,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 4,
+      "last_good_date": "2026-12-10"
     },
     "Edwards": {
       "ok": true,
@@ -160,7 +160,7 @@
       "accepted": 0,
       "error": null,
       "last_good_fetched": 3,
-      "last_good_date": "2026-12-08"
+      "last_good_date": "2026-12-10"
     },
     "EMD Group": {
       "ok": true,
@@ -168,23 +168,23 @@
       "accepted": 0,
       "error": null,
       "last_good_fetched": 16,
-      "last_good_date": "2026-12-08"
+      "last_good_date": "2026-12-10"
     },
     "GE HealthCare": {
       "ok": true,
-      "fetched": 138,
+      "fetched": 143,
       "accepted": 0,
       "error": null,
-      "last_good_fetched": 138,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 143,
+      "last_good_date": "2026-12-10"
     },
     "Genentech": {
       "ok": true,
-      "fetched": 14,
-      "accepted": 11,
+      "fetched": 15,
+      "accepted": 9,
       "error": null,
-      "last_good_fetched": 14,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 15,
+      "last_good_date": "2026-12-10"
     },
     "Gilead": {
       "ok": true,
@@ -208,31 +208,31 @@
       "accepted": 0,
       "error": null,
       "last_good_fetched": 33,
-      "last_good_date": "2026-12-08"
+      "last_good_date": "2026-12-10"
     },
     "Haleon": {
       "ok": true,
-      "fetched": 18,
+      "fetched": 16,
       "accepted": 0,
       "error": null,
-      "last_good_fetched": 18,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 16,
+      "last_good_date": "2026-12-10"
     },
     "Hologic": {
       "ok": true,
-      "fetched": 120,
+      "fetched": 122,
       "accepted": 0,
       "error": null,
-      "last_good_fetched": 120,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 122,
+      "last_good_date": "2026-12-10"
     },
     "Inspire Medical Systems": {
       "ok": true,
-      "fetched": 67,
+      "fetched": 64,
       "accepted": 0,
       "error": null,
-      "last_good_fetched": 67,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 64,
+      "last_good_date": "2026-12-10"
     },
     "Insulet": {
       "ok": true,
@@ -248,15 +248,15 @@
       "accepted": 0,
       "error": null,
       "last_good_fetched": 1,
-      "last_good_date": "2026-12-08"
+      "last_good_date": "2026-12-10"
     },
     "Intuitive": {
       "ok": true,
-      "fetched": 330,
+      "fetched": 333,
       "accepted": 13,
       "error": null,
-      "last_good_fetched": 330,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 333,
+      "last_good_date": "2026-12-10"
     },
     "Johnson & Johnson": {
       "ok": true,
@@ -276,11 +276,11 @@
     },
     "Lilly": {
       "ok": true,
-      "fetched": 20,
+      "fetched": 19,
       "accepted": 0,
       "error": null,
-      "last_good_fetched": 20,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 19,
+      "last_good_date": "2026-12-10"
     },
     "Medline": {
       "ok": true,
@@ -300,19 +300,19 @@
     },
     "Merck": {
       "ok": true,
-      "fetched": 17,
-      "accepted": 1,
+      "fetched": 20,
+      "accepted": 3,
       "error": null,
-      "last_good_fetched": 17,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 20,
+      "last_good_date": "2026-12-10"
     },
     "Neuralink": {
       "ok": true,
-      "fetched": 76,
+      "fetched": 77,
       "accepted": 19,
       "error": null,
-      "last_good_fetched": 76,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 77,
+      "last_good_date": "2026-12-10"
     },
     "NIH": {
       "ok": true,
@@ -340,27 +340,27 @@
     },
     "Novo Nordisk": {
       "ok": true,
-      "fetched": 195,
+      "fetched": 222,
       "accepted": 0,
       "error": null,
-      "last_good_fetched": 195,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 222,
+      "last_good_date": "2026-12-10"
     },
     "Olympus": {
       "ok": true,
-      "fetched": 71,
+      "fetched": 70,
       "accepted": 0,
       "error": null,
-      "last_good_fetched": 71,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 70,
+      "last_good_date": "2026-12-10"
     },
     "Penumbra": {
       "ok": true,
-      "fetched": 76,
+      "fetched": 79,
       "accepted": 0,
       "error": null,
-      "last_good_fetched": 76,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 79,
+      "last_good_date": "2026-12-10"
     },
     "Pfizer": {
       "ok": false,
@@ -376,15 +376,15 @@
       "accepted": 2,
       "error": null,
       "last_good_fetched": 85,
-      "last_good_date": "2026-12-08"
+      "last_good_date": "2026-12-10"
     },
     "Regeneron": {
       "ok": true,
-      "fetched": 80,
+      "fetched": 83,
       "accepted": 3,
       "error": null,
-      "last_good_fetched": 80,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 83,
+      "last_good_date": "2026-12-10"
     },
     "ResMed": {
       "ok": true,
@@ -396,27 +396,27 @@
     },
     "Roche": {
       "ok": true,
-      "fetched": 89,
-      "accepted": 6,
+      "fetched": 86,
+      "accepted": 7,
       "error": null,
-      "last_good_fetched": 89,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 86,
+      "last_good_date": "2026-12-10"
     },
     "Sanofi": {
       "ok": true,
-      "fetched": 121,
+      "fetched": 124,
       "accepted": 4,
       "error": null,
-      "last_good_fetched": 121,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 124,
+      "last_good_date": "2026-12-10"
     },
     "Siemens Healthineers": {
       "ok": true,
-      "fetched": 126,
+      "fetched": 128,
       "accepted": 0,
       "error": null,
-      "last_good_fetched": 126,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 128,
+      "last_good_date": "2026-12-10"
     },
     "Smith+Nephew": {
       "ok": true,
@@ -432,23 +432,23 @@
       "accepted": 9,
       "error": null,
       "last_good_fetched": 27,
-      "last_good_date": "2026-12-08"
+      "last_good_date": "2026-12-10"
     },
     "Stryker": {
       "ok": true,
       "fetched": 28,
-      "accepted": 1,
+      "accepted": 2,
       "error": null,
       "last_good_fetched": 28,
-      "last_good_date": "2026-12-08"
+      "last_good_date": "2026-12-10"
     },
     "Takeda": {
       "ok": true,
-      "fetched": 59,
-      "accepted": 17,
+      "fetched": 58,
+      "accepted": 15,
       "error": null,
-      "last_good_fetched": 59,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 58,
+      "last_good_date": "2026-12-10"
     },
     "Tandem": {
       "ok": true,
@@ -460,11 +460,11 @@
     },
     "Teleflex": {
       "ok": true,
-      "fetched": 83,
+      "fetched": 82,
       "accepted": 0,
       "error": null,
-      "last_good_fetched": 83,
-      "last_good_date": "2026-12-08"
+      "last_good_fetched": 82,
+      "last_good_date": "2026-12-10"
     },
     "Teva": {
       "ok": true,
@@ -496,7 +496,7 @@
       "accepted": 2,
       "error": null,
       "last_good_fetched": 28,
-      "last_good_date": "2026-12-08"
+      "last_good_date": "2026-12-10"
     }
   }
 }
