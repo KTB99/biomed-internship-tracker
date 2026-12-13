@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import json
 import time
 from collections.abc import Callable
+from contextlib import closing
 from typing import Any
 
 import requests
@@ -46,21 +48,19 @@ class Client:
         """Fetch an HTML page. The body is untrusted and only ever parsed, never rendered."""
         merged = {"Accept": "text/html,application/xhtml+xml;q=0.9"}
         merged.update(headers or {})
-        response = self._send("GET", url, params=params, headers=merged)
-        if len(response.content) > MAX_RESPONSE_BYTES:
-            raise SourceError(f"GET {url}: response too large")
-        # requests guesses ISO-8859-1 for HTML without a charset; these sites are UTF-8.
-        encoding = getattr(response, "encoding", None) or "utf-8"
-        if encoding.lower() in ("iso-8859-1", "latin-1"):
+        body, encoding = self._send("GET", url, params=params, headers=merged)
+        # Requests guesses Latin-1 for HTML without a charset.
+        if not encoding or encoding.lower() in ("iso-8859-1", "latin-1"):
             encoding = "utf-8"
-        return response.content.decode(encoding, errors="replace")
+        try:
+            return body.decode(encoding, errors="replace")
+        except (LookupError, ValueError) as exc:
+            raise SourceError(f"GET {url}: invalid response encoding") from exc
 
     def _json(self, method: str, url: str, **kwargs):
-        response = self._send(method, url, **kwargs)
-        if len(response.content) > MAX_RESPONSE_BYTES:
-            raise SourceError(f"{method} {url}: response too large")
+        body, _ = self._send(method, url, **kwargs)
         try:
-            return response.json()
+            return json.loads(body)
         except ValueError as exc:
             raise SourceError(f"{method} {url}: response was not JSON") from exc
 
@@ -71,20 +71,26 @@ class Client:
         for attempt in range(1, self.attempts + 1):
             self._throttle()
             try:
-                response = self.session.request(
-                    method, url, headers=merged, timeout=self.timeout, **kwargs
-                )
+                with closing(
+                    self.session.request(
+                        method, url, headers=merged, timeout=self.timeout, stream=True, **kwargs
+                    )
+                ) as response:
+                    status = response.status_code
+                    if 200 <= status < 300:
+                        body = bytearray()
+                        for chunk in response.iter_content(chunk_size=65536):
+                            if len(body) + len(chunk) > MAX_RESPONSE_BYTES:
+                                raise SourceError(f"{method} {url}: response too large")
+                            body.extend(chunk)
+                        return body, response.encoding
+                    if status in (401, 403):
+                        raise SourceError(f"{method} {url}: blocked (HTTP {status})")
+                    if status not in RETRYABLE_STATUSES:
+                        raise SourceError(f"{method} {url}: HTTP {status}")
+                    problem = f"HTTP {status}"
             except requests.RequestException as exc:
                 problem = type(exc).__name__
-            else:
-                status = response.status_code
-                if 200 <= status < 300:
-                    return response
-                if status in (401, 403):
-                    raise SourceError(f"{method} {url}: blocked (HTTP {status})")
-                if status not in RETRYABLE_STATUSES:
-                    raise SourceError(f"{method} {url}: HTTP {status}")
-                problem = f"HTTP {status}"
             if attempt < self.attempts:
                 self.sleep(2.0 * attempt)
         raise SourceError(f"{method} {url}: failed after {self.attempts} attempts ({problem})")

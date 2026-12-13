@@ -60,6 +60,7 @@ def test_refresh_writes_catalog_views_and_log(tmp_path):
         "fetched": 2,
         "accepted": 1,
         "error": None,
+        "failed_reads": 0,
         "last_good_fetched": 2,
         "last_good_date": "2026-11-01",
     }
@@ -515,3 +516,59 @@ def test_screening_rejecting_every_read_listing_fails_despite_a_submitted_one(tm
     assert run.error == (
         f"screening rejected all {EMPTY_READ_GUARD} open listings; treating as a changed response"
     )
+
+
+def test_link_does_not_mask_total_outage(tmp_path, monkeypatch, capsys):
+    files = paths(tmp_path)
+    read_days(files, ("2026-11-01", STEADY_JOBS))
+    before = {path: path.read_bytes() for path in vars(files).values()}
+    client, _ = fake_client(handler([]))
+    monkeypatch.setattr("tracker.cli.Paths.default", lambda: files)
+    monkeypatch.setattr("tracker.cli.load_settings", lambda: settings(BROKEN, LINK_ONLY))
+    monkeypatch.setattr("tracker.cli.Client", lambda: client)
+    assert main(["refresh"]) == 1
+    assert "Readers: 1 attempted, 1 failed" in capsys.readouterr().out
+    assert {path: path.read_bytes() for path in before} == before
+
+
+def test_careers_page_counts_as_attempt_and_bad_charset_is_isolated(tmp_path):
+    files = paths(tmp_path)
+    page = FakeResponse(body="<html></html>")
+    client, _ = fake_client(lambda *args: page)
+    result = refresh(settings(PAGE_ONLY, LINK_ONLY), client, files, today="2026-11-01")
+    assert result.written and result.attempted == 1
+
+    def respond(method, url, kwargs):
+        if "page.example" in url:
+            bad = FakeResponse(body="<html></html>")
+            bad.encoding = "unknown-charset"
+            return bad
+        return FakeResponse({"jobs": STEADY_JOBS})
+
+    client, _ = fake_client(respond)
+    result = refresh(settings(PAGE_ONLY, GOOD), client, files, today="2026-11-02")
+    assert result.written and result.failures == 1
+    assert "invalid response encoding" in result.runs[0].error
+    assert catalog.load(files.listings)[0]["company"] == GOOD.name
+
+
+def test_reviewed_reset_spans_two_miss_days_and_rearms_on_recovery(tmp_path, monkeypatch):
+    files = paths(tmp_path)
+    jobs = [greenhouse_job(n, "Software Engineering Intern") for n in range(12)]
+    good = read_days(files, ("2026-11-01", jobs), ("2026-11-02", []))
+    assert not good["ok"] and good["failed_reads"] == 1
+    cli_on(monkeypatch, files)
+    assert main(["reset-baseline", "Good Co"]) == 0
+
+    def rows():
+        return [row for row in catalog.load(files.listings) if row["company"] == GOOD.name]
+
+    good = read_days(files, ("2026-11-03", []), ("2026-11-03", []))
+    assert good["ok"] and good["failed_reads"] == 1
+    assert len(rows()) == len(jobs) and all(row["misses"] == 1 for row in rows())
+    read_days(files, ("2026-11-04", []))
+    assert all(row["close_reason"] == "missing" for row in rows())
+    good = read_days(files, ("2026-11-05", jobs[:3]), ("2026-11-06", []))
+    assert "accept_empty" not in good
+    assert "3 listings are open" in good["error"]
+    assert good["failed_reads"] == 2

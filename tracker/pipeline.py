@@ -63,10 +63,15 @@ class RefreshResult:
     runs: list[CompanyRun]
     rejected: list[dict]
     written: bool
+    attempted: int
+
+    @property
+    def failures(self) -> int:
+        return sum(not run.ok for run in self.runs)
 
     @property
     def all_failed(self) -> bool:
-        return bool(self.runs) and not any(run.ok for run in self.runs)
+        return self.attempted > 0 and self.failures == self.attempted
 
 
 def read_company(
@@ -76,6 +81,8 @@ def read_company(
     today: str,
     open_listings: list[dict],
     baseline: Baseline | None,
+    *,
+    accept_empty: bool = False,
 ):
     """Return (CompanyRun, rejected-lead log entries) for one company.
 
@@ -90,7 +97,7 @@ def read_company(
     except (SourceError, ValueError, KeyError, TypeError, AttributeError) as exc:
         return _failed(company, str(exc)), []
     read_listings = [row for row in open_listings if row["platform"] != SUBMITTED]
-    if not leads and len(read_listings) >= EMPTY_READ_GUARD:
+    if not leads and not accept_empty and len(read_listings) >= EMPTY_READ_GUARD:
         return _failed(
             company, f"returned no postings while {len(read_listings)} listings are open"
         ), []
@@ -142,16 +149,29 @@ def refresh(
     previous = load_status(paths.status).get("companies", {})
     runs: list[CompanyRun] = []
     rejected: list[dict] = []
+    open_by_company: dict[str, list[dict]] = {}
+    for row in existing:
+        if row["status"] == "open":
+            open_by_company.setdefault(row["company"], []).append(row)
     for company in settings.companies:
-        open_listings = [
-            row for row in existing if row["company"] == company.name and row["status"] == "open"
-        ]
+        entry = previous.get(company.name, {})
         run, company_rejected = read_company(
-            client, company, settings, today, open_listings, _baseline(previous.get(company.name))
+            client,
+            company,
+            settings,
+            today,
+            open_by_company.get(company.name, []),
+            _baseline(entry),
+            accept_empty=entry.get("accept_empty") is True,
         )
         runs.append(run)
         rejected.extend(company_rejected)
-    result = RefreshResult(runs=runs, rejected=rejected, written=False)
+    result = RefreshResult(
+        runs=runs,
+        rejected=rejected,
+        written=False,
+        attempted=sum(not c.link_only for c in settings.companies),
+    )
     if dry_run or result.all_failed:
         return result
     listings = reconcile(existing, runs, today, season=settings.season)
@@ -177,13 +197,18 @@ def status_document(settings: Settings, runs: list[CompanyRun], today: str, prev
             baseline = Baseline(fetched=run.fetched, date=today)
         else:
             baseline = _baseline(previous.get(run.company))
+        prior = previous.get(run.company, {})
         companies[run.company] = {
+            "failed_reads": prior.get("failed_reads", 0) + int(not run.ok),
             "ok": run.ok,
             "fetched": run.fetched,
             "accepted": len(run.accepted),
             "error": run.error,
             **_baseline_fields(baseline),
         }
+        # A reviewed reset must span both miss days, including same-day retries.
+        if prior.get("accept_empty") is True and not (run.ok and run.fetched):
+            companies[run.company]["accept_empty"] = True
     return {"last_run": today, "season": settings.season, "companies": companies}
 
 
@@ -194,7 +219,7 @@ def reset_baseline(path: Path, company: str) -> bool:
     entry = status.get("companies", {}).get(company)
     if entry is None:
         return False
-    entry.update(_baseline_fields(None))
+    entry.update(_baseline_fields(None), accept_empty=True)
     catalog.write_all({path: dump_status(status)})
     return True
 

@@ -531,8 +531,11 @@ key in `REFRESH_DEPLOY_KEY`, then delete the old deploy key.
 Every run, scheduled or dispatched, lists the companies whose read failed
 (their `[failed]` lines) in the job summary and adds a warning annotation for
 each one, whether or not anything is pushed. A refresh pull request lists the
-same failed reads in its body. If every company fails, the run writes
-nothing and the job fails. The reporting is done by
+same failed reads in its body. The summary counts attempted and failed
+reads, including careers pages and excluding link-only companies. If all
+attempted reads fail, the job fails and writes nothing. Each saved refresh
+adds one to the company's cumulative `failed_reads` in `data/status.json` for
+each failed read. Counts start at zero when the field is absent. The reporting is done by
 [`.github/scripts/failed-reads.sh`](.github/scripts/failed-reads.sh).
 
 The workflow can also be dispatched by hand from the Actions tab (**Daily
@@ -566,10 +569,13 @@ python -m tracker add --issue <N> -   # accept an "Add internship" issue (body o
 python -m tracker reset-baseline "<company>"  # accept that a board is really empty
 ```
 
-When a company really has emptied its board, its reads keep failing with
-"returned no postings after N last time". Run `python -m tracker reset-baseline
-"<company>"` and open a pull request with the `data/status.json` change. It
-clears that company's last good fetch count, so the next empty read is accepted.
+After verifying that a board really is empty, run
+`python -m tracker reset-baseline "<company>"` and review the
+`data/status.json` change in a pull request. This clears the previous fetch
+count and sets `accept_empty` to bypass both empty-read guards. Open listings
+can then close after two distinct days of successful empty reads. The next
+successful read with postings automatically restores both guards. Fetch errors
+and screening failures still count as failures.
 
 `main` is protected by three repository rulesets:
 
