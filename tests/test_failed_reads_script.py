@@ -108,3 +108,8 @@ def test_log_is_the_whole_output_html_escaped(tmp_path):
         "3 postings rejected by screening\n"
         "</pre>\n"
     )
+
+
+def test_summary_includes_reader_counts(tmp_path):
+    counts = "Readers: 5 attempted, 2 failed\n"
+    assert run("summary", tmp_path, OUTPUT + counts) == counts + run("report", tmp_path)

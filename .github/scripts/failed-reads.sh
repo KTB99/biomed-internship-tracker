@@ -43,6 +43,7 @@ case "${command}" in
     report
     ;;
   summary)
+    grep -E '^Readers: [0-9]+ attempted, [0-9]+ failed$' "${file}" || true
     text="$(report)"
     echo "${text:-No failed reads.}"
     ;;

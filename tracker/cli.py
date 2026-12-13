@@ -41,7 +41,7 @@ def main(argv: list[str] | None = None) -> int:
 
     reset = commands.add_parser(
         "reset-baseline",
-        help="forget a company's last good fetch count, so an empty read is accepted",
+        help="accept empty reads until the next successful nonempty read",
     )
     reset.add_argument("company", help="the company's name as in companies.toml")
 
@@ -66,9 +66,10 @@ def _refresh(args, settings, paths) -> int:
             print(f"[ok]     {run.company}: {run.fetched} fetched, {len(run.accepted)} accepted")
         else:
             print(f"[failed] {run.company}: {run.error}")
+    print(f"Readers: {result.attempted} attempted, {result.failures} failed")
     print(f"{len(result.rejected)} postings rejected by screening")
     if result.all_failed:
-        print("Every company failed; nothing was written.")
+        print("Every attempted read failed; nothing was written.")
         return 1
     if result.written:
         print(f"Wrote {paths.listings.name}, {paths.status.name}, README.md, CLOSED.md")
@@ -135,7 +136,7 @@ def _reset_baseline(args, settings, paths) -> int:
     if not reset_baseline(paths.status, args.company):
         print(f"No company named {args.company!r} in {paths.status.name}")
         return 1
-    print(f"Reset the baseline of {args.company}; its next empty read will be accepted")
+    print(f"Reset {args.company}. Empty reads allowed until a successful nonempty read.")
     return 0
 
 

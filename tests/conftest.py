@@ -22,8 +22,15 @@ class FakeResponse:
         self.status_code = status
         self.content = (body if body is not None else json.dumps(payload)).encode("utf-8")
 
-    def json(self):
-        return json.loads(self.content)
+        self.encoding = None
+        self.closed = False
+
+    def iter_content(self, chunk_size):
+        for start in range(0, len(self.content), chunk_size):
+            yield self.content[start : start + chunk_size]
+
+    def close(self):
+        self.closed = True
 
 
 class FakeSession:
